@@ -10,6 +10,11 @@ Write entries under `[Unreleased]` as the work is done, in the sections `Added`,
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-22
+
+### Security
+- Keycloak 26.8.1 → 26.8.3: fixes CVE-2026-127227 (CVSS 9.6), an authentication bypass in identity brokering that let a user of a linked identity provider (Google, Facebook) log in as any local user, administrators included, without password or OTP; also a WebAuthn passwordless-login account takeover (CVE-2026-114461, reported by one source). Prod note `0030`.
+
 ## [1.6.1] - 2026-11-19
 
 ### Security
