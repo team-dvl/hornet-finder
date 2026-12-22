@@ -1,4 +1,4 @@
-status: pending
+status: applied (2026-12-22)
 
 # Keycloak 26.8.1 → 26.8.3, CVE-2026-127227 (`main` b0e85c6 → `hotfix/1.6.2`)
 
