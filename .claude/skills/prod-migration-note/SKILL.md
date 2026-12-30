@@ -1,6 +1,6 @@
 ---
 name: prod-migration-note
-description: Write or check a prod migration note (doc/prod-migrations/NNNN-slug.md) for a change that needs more than ./deploy.sh in prod (Keycloak realm setting, .env value, volume, image upgrade with schema migration, nginx, data fix). Use whenever a change is prepared in dev that prod cannot get with a plain merge of devel and ./deploy.sh, or when asked whether a note is needed.
+description: Write or check a prod migration note (doc/prod-migrations/NNNN-slug.md) for a change that needs more than ./deploy.sh in prod (Keycloak realm setting, .env value, volume, image upgrade with schema migration, nginx, data fix). Use whenever a change is prepared in dev that prod cannot get with a plain merge of the release tag and ./deploy.sh, or when asked whether a note is needed.
 ---
 
 # Prod migration note
@@ -9,7 +9,7 @@ The note is the only channel between the dev and prod worktrees (see `doc/prod-m
 
 ## 1. Decide whether a note is needed
 
-Needed when prod must do **more than** `git merge --ff-only devel` + `./deploy.sh` (+ `-b`, `-s <service>`):
+Needed when prod must do **more than** `git merge --no-ff vX.Y.Z` (the release tag) + `./deploy.sh` (+ `-b`, `-s <service>`):
 - a Keycloak realm setting (the realm import never modifies an existing realm: a changed `auth/realm-export*.json` setting must be applied by hand or with `flow-admin`);
 - a new or changed `.env` variable, a volume, a ZFS dataset, an nginx or certificate change;
 - an image upgrade that may migrate a database schema (Keycloak, PostGIS, Postgres): snapshot first;

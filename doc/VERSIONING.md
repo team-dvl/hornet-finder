@@ -19,8 +19,9 @@ No file stores it by hand.
    ./release.sh minor --dry-run   # shows the notes and the new version
    ./release.sh minor --push      # commit "chore: release vX.Y.Z", annotated tag, push
    ```
-3. Prod merges `devel` as usual (`git merge --ff-only devel`) then `./deploy.sh -b`:
-   the tag comes with the shared repository, so prod builds exactly `X.Y.Z`.
+3. Prod merges the release tag (`git merge --no-ff vX.Y.Z`: a merge commit, never a
+   fast-forward, never the tip of `devel`) then `./deploy.sh -b`: the tag comes with
+   the shared repository. `main` only receives releases.
 
 ## Where the version shows up
 

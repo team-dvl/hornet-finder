@@ -160,17 +160,20 @@ The repository uses one worktree per environment. Each worktree has its own
 ignored `.env` file, Docker Compose project, database volumes, and certificates.
 The `.env` file is never shared between development and production.
 
-1. Clone the repository and enter the main worktree:
+1. Clone the repository and enter the main worktree. The server keeps both
+worktrees side by side in `~/srv/velutina/`, `prod` (branch `main`) and `devel`
+(branch `devel`):
 
 ```bash
-git clone https://github.com/mdevolde/hornet-finder.git
-cd hornet-finder
+mkdir -p ~/srv/velutina && cd ~/srv/velutina
+git clone https://github.com/mdevolde/hornet-finder.git prod
+cd prod
 ```
 
 2. Create a dedicated development worktree if needed:
 
 ```bash
-git worktree add ../hornet-finder-dev devel
+git worktree add ../devel devel
 ```
 
 3. In each worktree, create the local environment file from the template:
